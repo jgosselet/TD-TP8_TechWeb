@@ -2,7 +2,10 @@
 
 > Projet full-stack MERN (MongoDB, Express, React, Node.js) réalisé dans le cadre du module de Technologie du Web. L'application permet de gérer une base de données de super-héros, avec authentification JWT, gestion des rôles, et upload de fichiers.
 
+## Contexte
+
 Ce projet met en œuvre une application web complète, incluant un frontend React, une API REST backend, et une base de données MongoDB, pour gérer une collection de super-héros importée d'un fichier JSON.
+
 
 -----
 
@@ -10,6 +13,7 @@ Ce projet met en œuvre une application web complète, incluant un frontend Reac
 
   * **Authentification :** Système complet de connexion avec **JSON Web Tokens (JWT)**.
   * **Gestion des Rôles (Bonus) :**
+      * **Visiteur :** Ne peut accéder qu'aux pages `/login` et `/register`.
       * **Éditeur :** Peut lire, créer et modifier les héros.
       * **Admin :** Accès total, y compris la suppression des héros et la consultation des logs.
   * **CRUD Complet :** Gestion totale des super-héros (Créer, Lire, Mettre à jour, Supprimer).
@@ -38,75 +42,33 @@ L'application est divisée en trois couches principales :
 
 -----
 
-## Installation et Lancement
+## 📂 Structure du Projet
 
-Ce projet est structuré comme un monorepo avec un dossier `/backend` et un dossier `/frontend`.
+Le projet est un monorepo contenant le backend et le frontend.
 
-### 1\. Prérequis
+### `backend/`
 
-  * Node.js (v18+)
-  * Un compte MongoDB Atlas
+  * `src/index.ts`: Point d'entrée du serveur Express.
+  * `src/config/db.ts`: Configuration de la connexion Mongoose.
+  * `src/models/`: Contient les schémas Mongoose (`Hero.ts`, `User.ts`, `Log.ts`).
+  * `src/controllers/`: Contient la logique métier (`authController.ts`, `heroController.ts`, `logController.ts`).
+  * `src/routes/`: Définit les endpoints de l'API (`authRoutes.ts`, `heroRoutes.ts`, `logRoutes.ts`).
+  * `src/middleware/`: Contient les middlewares (`authMiddleware.ts`, `roleMiddleware.ts`, `uploadMiddleware.ts`).
+  * `src/utils/seedDatabase.ts`: Script d'importation et de transformation des données JSON initiales.
+  * `uploads/`: Dossier de stockage des images uploadées (contient aussi les images initiales).
+  * `SuperHerosComplet.json`: Fichier de données source.
 
-### 2\. Configuration du Backend
+### `frontend/`
 
-1.  **Cloner le projet :**
+  * `src/main.tsx`: Point d'entrée de React (avec `AuthProvider`).
+  * `src/App.tsx`: Contient le routeur principal (`react-router-dom`) et les `ProtectedRoute`.
+  * `src/api/`: Contient les appels Axios (`authApi.ts`, `heroApi.ts`, `adminApi.ts`).
+  * `src/components/`: Contient les composants réutilisables (`HeroCard.tsx`, `HeroForm.tsx`, `Navbar.tsx`, etc.).
+  * `src/pages/`: Contient les vues principales de l'application (`LoginPage.tsx`, `Dashboard.tsx`, `HeroDetails.tsx`, `AdminPage.tsx`, etc.).
+  * `src/context/AuthContext.tsx`: Contexte React pour la gestion de l'état d'authentification global.
+  * `src/types/Hero.ts`: Interface TypeScript partageant la structure des données.
 
-    ```bash
-    cd superhero-manager
-    ```
-
-2.  **Installer les dépendances backend :**
-
-    ```bash
-    cd backend
-    npm install
-    ```
-
-3.  **Créer le fichier `.env` :**
-    Créez un fichier `.env` à la racine de `/backend` et remplissez-le :
-
-    ```ini
-    PORT=5000
-    JWT_SECRET=votreclefsecreteettreslongue
-    MONGO_URI=[VOTRE_CHAINE_DE_CONNEXION_MONGODB_ATLAS]
-    ```
-
-  
-4.  **Importer les données initiales :**
-    Placez le fichier `SuperHerosComplet.json` et le dossier `uploads/` (contenant les images) à la racine de `/backend`.
-    Exécutez le script d'importation (seeder) :
-
-    ```bash
-    npm run data:import
-    ```
-
-5.  **Lancer le serveur backend :**
-
-    ```bash
-    npm run dev
-    ```
-
-    Le serveur tourne sur `http://localhost:5000`.
-
-### 3\. Configuration du Frontend
-
-1.  **Ouvrir un second terminal.**
-
-2.  **Installer les dépendances frontend :**
-
-    ```bash
-    cd frontend
-    npm install
-    ```
-
-3.  **Lancer le serveur frontend :**
-
-    ```bash
-    npm run dev
-    ```
-
-    L'application est disponible sur `http://localhost:5173`.
-
+-----
 
 ## Auteur
 
