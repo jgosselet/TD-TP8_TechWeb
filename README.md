@@ -13,7 +13,6 @@ Ce projet met en œuvre une application web complète, incluant un frontend Reac
 
   * **Authentification :** Système complet de connexion avec **JSON Web Tokens (JWT)**.
   * **Gestion des Rôles (Bonus) :**
-      * **Visiteur :** Ne peut accéder qu'aux pages `/login` et `/register`.
       * **Éditeur :** Peut lire, créer et modifier les héros.
       * **Admin :** Accès total, y compris la suppression des héros et la consultation des logs.
   * **CRUD Complet :** Gestion totale des super-héros (Créer, Lire, Mettre à jour, Supprimer).
