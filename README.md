@@ -52,7 +52,6 @@ Ce projet est structuré comme un monorepo avec un dossier `/backend` et un doss
 1.  **Cloner le projet :**
 
     ```bash
-    git clone [VOTRE_LIEN_GITHUB_ICI]
     cd superhero-manager
     ```
 
